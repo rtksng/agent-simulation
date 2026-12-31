@@ -1,0 +1,33 @@
+{
+  "name": "@pixel/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pixel Society web client: Phaser world, HUD and administration pages",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@pixel/challenge-engine": "0.1.0",
+    "@pixel/character-assets": "0.1.0",
+    "@pixel/game-engine": "0.1.0",
+    "@pixel/shared": "0.1.0",
+    "@pixel/sim-core": "0.1.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.3.5"
+  }
+}

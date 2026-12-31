@@ -1,0 +1,19 @@
+{
+  "name": "@pixel/communication-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Channels, recipients, targeted activation, quotas and anti-loop rules.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@pixel/shared": "0.1.0",
+    "@pixel/sim-core": "0.1.0",
+    "zod": "^4.6.7"
+  }
+}

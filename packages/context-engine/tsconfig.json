@@ -1,0 +1,31 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "tsBuildInfoFile": "dist/.tsbuildinfo"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../shared"
+    },
+    {
+      "path": "../sim-core"
+    },
+    {
+      "path": "../memory-engine"
+    },
+    {
+      "path": "../challenge-engine"
+    },
+    {
+      "path": "../claude-gateway"
+    },
+    {
+      "path": "../token-management"
+    }
+  ]
+}

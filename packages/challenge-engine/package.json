@@ -1,0 +1,19 @@
+{
+  "name": "@pixel/challenge-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Environment + interactive object framework, society map and the 15 challenges.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@pixel/shared": "0.1.0",
+    "@pixel/sim-core": "0.1.0",
+    "zod": "^4.6.7"
+  }
+}

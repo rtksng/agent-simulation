@@ -1,0 +1,47 @@
+{
+  "name": "@pixel/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NestJS API, WebSocket gateway, persistence and workers for Pixel Society",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b && node --env-file-if-exists=../../.env --enable-source-maps dist/main.js",
+    "start": "node --env-file-if-exists=../../.env --enable-source-maps dist/main.js",
+    "worker": "node --env-file-if-exists=../../.env --enable-source-maps dist/worker.js",
+    "db:push": "prisma db push",
+    "prisma:generate": "prisma generate",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/platform-socket.io": "^11.1.0",
+    "@nestjs/websockets": "^11.1.0",
+    "@pixel/agent-harness": "0.1.0",
+    "@pixel/challenge-engine": "0.1.0",
+    "@pixel/character-assets": "0.1.0",
+    "@pixel/claude-gateway": "0.1.0",
+    "@pixel/persona-engine": "0.1.0",
+    "@pixel/shared": "0.1.0",
+    "@pixel/sim-core": "0.1.0",
+    "@pixel/simulation": "0.1.0",
+    "@pixel/token-management": "0.1.0",
+    "@prisma/client": "6.19.3",
+    "bullmq": "5.81.6",
+    "ioredis": "5.11.1",
+    "pngjs": "^7.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "socket.io": "^4.8.1",
+    "zod": "^4.6.7",
+    "@pixel/memory-engine": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/multer": "^1.4.12",
+    "@types/pngjs": "^6.0.5",
+    "prisma": "6.19.3"
+  }
+}

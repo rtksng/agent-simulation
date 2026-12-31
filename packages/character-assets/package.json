@@ -1,0 +1,20 @@
+{
+  "name": "@pixel/character-assets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Appearance descriptors, the procedural chibi pixel-art sprite composer and the smooth vector \"cute\" character renderer.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@pixel/shared": "0.1.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}

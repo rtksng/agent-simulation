@@ -1,0 +1,62 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "tsBuildInfoFile": "dist/.tsbuildinfo",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "types": [
+      "node",
+      "express",
+      "multer"
+    ]
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../../packages/shared"
+    },
+    {
+      "path": "../../packages/sim-core"
+    },
+    {
+      "path": "../../packages/challenge-engine"
+    },
+    {
+      "path": "../../packages/token-management"
+    },
+    {
+      "path": "../../packages/claude-gateway"
+    },
+    {
+      "path": "../../packages/persona-engine"
+    },
+    {
+      "path": "../../packages/character-assets"
+    },
+    {
+      "path": "../../packages/agent-harness"
+    },
+    {
+      "path": "../../packages/simulation"
+    },
+    {
+      "path": "../../packages/memory-engine"
+    },
+    {
+      "path": "../../packages/evaluation-engine"
+    },
+    {
+      "path": "../../packages/context-engine"
+    },
+    {
+      "path": "../../packages/tournament-engine"
+    },
+    {
+      "path": "../../packages/communication-engine"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@pixel/simulation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Composition root: SimulationRuntime wiring all engines, adapters, and the headless CLI.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@pixel/shared": "0.1.0",
+    "@pixel/sim-core": "0.1.0",
+    "@pixel/challenge-engine": "0.1.0",
+    "@pixel/token-management": "0.1.0",
+    "@pixel/claude-gateway": "0.1.0",
+    "@pixel/memory-engine": "0.1.0",
+    "@pixel/communication-engine": "0.1.0",
+    "@pixel/context-engine": "0.1.0",
+    "@pixel/tournament-engine": "0.1.0",
+    "@pixel/evaluation-engine": "0.1.0",
+    "@pixel/persona-engine": "0.1.0",
+    "@pixel/agent-harness": "0.1.0",
+    "@pixel/character-assets": "0.1.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "tsBuildInfoFile": "dist/.tsbuildinfo"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../shared"
+    },
+    {
+      "path": "../sim-core"
+    },
+    {
+      "path": "../challenge-engine"
+    },
+    {
+      "path": "../token-management"
+    },
+    {
+      "path": "../claude-gateway"
+    },
+    {
+      "path": "../memory-engine"
+    },
+    {
+      "path": "../communication-engine"
+    },
+    {
+      "path": "../context-engine"
+    },
+    {
+      "path": "../tournament-engine"
+    },
+    {
+      "path": "../evaluation-engine"
+    },
+    {
+      "path": "../persona-engine"
+    },
+    {
+      "path": "../agent-harness"
+    },
+    {
+      "path": "../character-assets"
+    }
+  ]
+}

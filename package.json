@@ -1,0 +1,35 @@
+{
+  "name": "pixel-society",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pixel Society — autonomous multi-agent Claude simulation and elimination tournament",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:packages": "tsc -b tsconfig.build.json",
+    "build": "npm run build:packages && npm run build -w @pixel/web",
+    "typecheck": "tsc -b tsconfig.build.json && npm run typecheck -w @pixel/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run test:e2e -w @pixel/web",
+    "dev:server": "npm run dev -w @pixel/server",
+    "dev:web": "npm run dev -w @pixel/web",
+    "start:server": "npm run start -w @pixel/server",
+    "start:web": "npm run start -w @pixel/web",
+    "sim:mock": "node packages/simulation/dist/cli.js",
+    "estimate": "node packages/token-management/dist/cli.js",
+    "live:check": "node apps/server/dist/scripts/live-check.js",
+    "db:push": "npm run db:push -w @pixel/server",
+    "clean": "node scripts/clean.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

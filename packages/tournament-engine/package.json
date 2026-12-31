@@ -1,0 +1,18 @@
+{
+  "name": "@pixel/tournament-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tournament structure, negotiation protocol, reservations, eliminations, tie-breaks, scheduling.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@pixel/shared": "0.1.0",
+    "zod": "^4.6.7"
+  }
+}

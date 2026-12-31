@@ -1,0 +1,20 @@
+{
+  "name": "@pixel/agent-harness",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Observe → Retrieve → Construct → Decide → Validate → Execute → Record → Reflect harness.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@pixel/shared": "0.1.0",
+    "@pixel/claude-gateway": "0.1.0",
+    "@pixel/token-management": "0.1.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,400 @@
+// Pixel Society — PostgreSQL schema (Prisma 6).
+// Optional pgvector support lives in prisma/sql/pgvector.sql (applied only when the extension is installed).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────────────────── Participants & questionnaire ─────────────────────────
+
+model ImportBatch {
+  id               String   @id
+  filename         String
+  format           String
+  rowCount         Int
+  importedCount    Int
+  skippedNoConsent Int
+  errors           Json
+  createdAt        DateTime @default(now())
+
+  participants Participant[]
+  responses    QuestionnaireResponse[]
+}
+
+model Participant {
+  id            String    @id
+  alias         String
+  consentGiven  Boolean
+  consentText   String?
+  consentAt     DateTime?
+  photoConsent  Boolean   @default(false)
+  status        String // imported | persona_draft | persona_review | persona_approved | active | inactive | erased
+  importBatchId String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  importBatch ImportBatch?            @relation(fields: [importBatchId], references: [id])
+  responses   QuestionnaireResponse[]
+  personas    Persona[]
+  crops       PhotoCrop[]
+  characters  CharacterAsset[]
+  runAgents   RunAgent[]
+
+  @@index([status])
+}
+
+model QuestionnaireResponse {
+  id             String   @id
+  participantId  String
+  questionNumber Int
+  questionText   String
+  answer         String
+  rawRow         Json
+  importBatchId  String?
+  createdAt      DateTime @default(now())
+
+  participant Participant  @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  importBatch ImportBatch? @relation(fields: [importBatchId], references: [id])
+
+  @@unique([participantId, questionNumber])
+}
+
+model Persona {
+  id            String    @id
+  participantId String
+  version       Int
+  status        String // draft | reviewed | approved
+  data          Json
+  generatedBy   Json
+  corrections   Json?
+  approvedBy    String?
+  approvedAt    DateTime?
+  createdAt     DateTime  @default(now())
+
+  participant Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@unique([participantId, version])
+}
+
+// ───────────────────────── Photos & characters ─────────────────────────
+
+model Photo {
+  id         String   @id
+  kind       String // individual | group
+  storageKey String
+  mimeType   String
+  width      Int?
+  height     Int?
+  uploadedBy String
+  createdAt  DateTime @default(now())
+
+  crops PhotoCrop[]
+}
+
+model PhotoCrop {
+  id                String   @id
+  photoId           String
+  participantId     String
+  rect              Json
+  croppedStorageKey String
+  createdAt         DateTime @default(now())
+
+  photo       Photo       @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  participant Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+}
+
+model CharacterAsset {
+  id             String   @id
+  participantId  String
+  version        Int
+  descriptor     Json
+  descriptorHash String
+  provider       String
+  spriteKey      String
+  sheetMeta      Json
+  portraitKey    String?
+  active         Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  participant Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@index([participantId, active])
+  @@index([descriptorHash])
+}
+
+// ───────────────────────── Runs & event log ─────────────────────────
+
+model Run {
+  id                     String    @id
+  name                   String
+  mode                   String
+  preset                 String
+  simulationMode         String
+  executionMode          String
+  maxConcurrentInstances Int
+  seed                   Int
+  config                 Json
+  status                 String
+  rulesVersion           String
+  rulesHash              String
+  winners                Json?
+  createdAt              DateTime  @default(now())
+  startedAt              DateTime?
+  completedAt            DateTime?
+
+  agents        RunAgent[]
+  events        SimEvent[]
+  snapshots     Snapshot[]
+  memberships   TeamMembership[]
+  requests      ModelRequest[]
+  budgetScopes  BudgetScope[]
+  memories      MemoryRecord[]
+  relationships Relationship[]
+  artifacts     Artifact[]
+  evaluations   Evaluation[]
+}
+
+model RunAgent {
+  runId                    String
+  agentId                  String
+  participantId            String
+  displayName              String
+  spriteKey                String
+  status                   String
+  eliminatedAfterChallenge Int?
+
+  run         Run         @relation(fields: [runId], references: [id], onDelete: Cascade)
+  participant Participant @relation(fields: [participantId], references: [id])
+
+  @@id([runId, agentId])
+}
+
+model SimEvent {
+  id            String   @id
+  runId         String
+  seq           Int
+  type          String
+  simTime       Int
+  wallTime      DateTime
+  actorKind     String
+  actorId       String?
+  visibility    Json
+  payload       Json
+  causationId   String?
+  correlationId String?
+  schemaVersion Int      @default(1)
+
+  run Run @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, seq])
+  @@index([runId, type])
+}
+
+model Snapshot {
+  runId     String
+  seq       Int
+  state     Json
+  createdAt DateTime @default(now())
+
+  run Run @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([runId, seq])
+}
+
+model TeamMembership {
+  runId               String
+  challengeNumber     Int
+  teamId              String
+  agentId             String
+  formedViaProposalId String?
+  createdAt           DateTime @default(now())
+
+  run Run @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  // An agent can join at most one team per challenge.
+  @@id([runId, challengeNumber, agentId])
+  @@index([runId, teamId])
+}
+
+model Artifact {
+  id              String   @id
+  runId           String
+  challengeNumber Int
+  instanceId      String
+  teamId          String
+  data            Json
+  submittedBy     String
+  confirmedBy     String?
+  createdAt       DateTime @default(now())
+
+  run Run @relation(fields: [runId], references: [id], onDelete: Cascade)
+}
+
+model Evaluation {
+  id              String   @id
+  runId           String
+  challengeNumber Int
+  teamId          String
+  instanceId      String
+  dimensions      Json
+  total           Float
+  details         Json
+  evaluatorModel  String
+  rubricVersion   String
+  adjudicated     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  run Run @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, challengeNumber, teamId])
+}
+
+// ───────────────────────── Model requests, usage & budgets ─────────────────────────
+
+model ModelRequest {
+  id                 String    @id
+  idempotencyKey     String    @unique
+  runId              String?
+  agentId            String?
+  teamId             String?
+  challengeNumber    Int?
+  purpose            String
+  route              String
+  model              String
+  effort             String?
+  status             String
+  attempts           Int       @default(0)
+  promptHash         String
+  promptVersion      String
+  output             Json?
+  stopReason         String?
+  inputTokens        Int       @default(0)
+  outputTokens       Int       @default(0)
+  cacheWriteTokens5m Int       @default(0)
+  cacheWriteTokens1h Int       @default(0)
+  cacheReadTokens    Int       @default(0)
+  costUsd            Float     @default(0)
+  estimatedMaxUsd    Float     @default(0)
+  pricingVersion     String
+  latencyMs          Int?
+  error              String?
+  mock               Boolean   @default(false)
+  batchId            String?
+  createdAt          DateTime  @default(now())
+  completedAt        DateTime?
+
+  run Run? @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId, agentId])
+  @@index([runId, challengeNumber])
+}
+
+model BudgetScope {
+  key         String   @id
+  runId       String?
+  kind        String
+  limitUsd    Float?
+  spentUsd    Float    @default(0)
+  reservedUsd Float    @default(0)
+  updatedAt   DateTime @updatedAt
+
+  run Run? @relation(fields: [runId], references: [id], onDelete: Cascade)
+}
+
+model BudgetReservation {
+  id             String    @id
+  scopeKeys      Json
+  amountUsd      Float
+  status         String // held | settled | released
+  modelRequestId String?
+  createdAt      DateTime  @default(now())
+  settledAt      DateTime?
+}
+
+model PricingVersion {
+  id            String   @id
+  effectiveDate String
+  source        String
+  data          Json
+  active        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+model BatchJob {
+  id               String    @id
+  anthropicBatchId String    @unique
+  purpose          String
+  status           String
+  requestCount     Int
+  createdAt        DateTime  @default(now())
+  endedAt          DateTime?
+}
+
+// ───────────────────────── Memory ─────────────────────────
+
+model MemoryRecord {
+  id              String   @id
+  runId           String
+  agentId         String
+  kind            String // episodic | semantic | reflection | commitment
+  content         String
+  importance      Int
+  simTime         Int
+  challengeNumber Int?
+  relatedAgentIds Json
+  sourceEventIds  Json
+  contentHash     String
+  embedding       Bytes?
+  createdAt       DateTime @default(now())
+
+  run Run @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, agentId, contentHash])
+  @@index([runId, agentId, kind])
+}
+
+model EmbeddingCache {
+  contentHash String
+  embedderId  String
+  vector      Bytes
+  createdAt   DateTime @default(now())
+
+  @@id([contentHash, embedderId])
+}
+
+model Relationship {
+  runId        String
+  agentId      String
+  otherAgentId String
+  data         Json
+  updatedAt    DateTime @updatedAt
+
+  run Run @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([runId, agentId, otherAgentId])
+}
+
+// ───────────────────────── Governance ─────────────────────────
+
+model AuditLog {
+  id        String   @id
+  actor     String
+  action    String
+  target    String?
+  details   Json
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}

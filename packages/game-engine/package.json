@@ -1,0 +1,21 @@
+{
+  "name": "@pixel/game-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phaser scenes and procedural pixel-art rendering for the world and challenges.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@pixel/shared": "0.1.0",
+    "@pixel/sim-core": "0.1.0",
+    "@pixel/challenge-engine": "0.1.0",
+    "@pixel/character-assets": "0.1.0",
+    "phaser": "3.90.0"
+  }
+}

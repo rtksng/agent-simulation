@@ -1,0 +1,20 @@
+{
+  "name": "@pixel/claude-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The only Anthropic API client: routing, structured outputs, caching, budgets, retries, dedup, batch, mock.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@pixel/shared": "0.1.0",
+    "@pixel/token-management": "0.1.0",
+    "@anthropic-ai/sdk": "1.22.0",
+    "zod": "^4.6.7"
+  }
+}

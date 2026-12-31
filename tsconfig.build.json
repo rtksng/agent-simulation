@@ -1,0 +1,53 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/shared"
+    },
+    {
+      "path": "packages/sim-core"
+    },
+    {
+      "path": "packages/challenge-engine"
+    },
+    {
+      "path": "packages/token-management"
+    },
+    {
+      "path": "packages/claude-gateway"
+    },
+    {
+      "path": "packages/memory-engine"
+    },
+    {
+      "path": "packages/communication-engine"
+    },
+    {
+      "path": "packages/context-engine"
+    },
+    {
+      "path": "packages/tournament-engine"
+    },
+    {
+      "path": "packages/evaluation-engine"
+    },
+    {
+      "path": "packages/persona-engine"
+    },
+    {
+      "path": "packages/agent-harness"
+    },
+    {
+      "path": "packages/character-assets"
+    },
+    {
+      "path": "packages/simulation"
+    },
+    {
+      "path": "packages/game-engine"
+    },
+    {
+      "path": "apps/server"
+    }
+  ]
+}

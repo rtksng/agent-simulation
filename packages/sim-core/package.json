@@ -1,0 +1,17 @@
+{
+  "name": "@pixel/sim-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "World projection reducer, tilemaps, navigation grid, A*, sim clock, seeded RNG.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@pixel/shared": "0.1.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@pixel/persona-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Questionnaire import, consent filtering, persona generation and evidence verification.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@pixel/shared": "0.1.0",
+    "@pixel/claude-gateway": "0.1.0",
+    "@pixel/token-management": "0.1.0",
+    "zod": "^4.6.7",
+    "papaparse": "^5.7.2",
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.3.16"
+  }
+}

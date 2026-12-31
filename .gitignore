@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+storage/
+apps/server/storage/
+test-results/
+playwright-report/
+.turbo/
+*.log
+.claude/settings.local.json
